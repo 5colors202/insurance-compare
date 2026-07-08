@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "version": "2026-01",
+    "description": "생명보험협회·손해보험협회·보험대리점협회 상품비교공시 기준 대표판매상품 샘플",
+    "sources": [
+      { "id": "klia", "name": "생명보험협회", "url": "https://pub.insure.or.kr/" },
+      { "id": "knia", "name": "손해보험협회", "url": "https://kpub.knia.or.kr/" },
+      { "id": "gaa", "name": "보험대리점협회", "url": "https://www.gaia.or.kr/" }
+    ]
+  },
+  "categoryGroups": [
+  {
+    "id": "protection",
+    "name": "보장성보험",
+    "categories": [
+      { "id": "term", "name": "정기보험", "similarGroup": "사망보장·정기" },
+      { "id": "whole", "name": "종신보험", "similarGroup": "사망보장·종신" },
+      { "id": "ci", "name": "CI보험", "similarGroup": "3대질병·CI" },
+      { "id": "cancer", "name": "암보험", "similarGroup": "암진단·치료" },
+      { "id": "care", "name": "간병·치매보험", "similarGroup": "간병·치매" },
+      { "id": "accident", "name": "상해보험", "similarGroup": "상해·후유장해" }
+    ]
+  },
+  {
+    "id": "medical",
+    "name": "실손의료보험",
+    "categories": [
+      { "id": "medical-standard", "name": "표준실손(4세대)", "similarGroup": "실손·표준형" },
+      { "id": "medical-senior", "name": "노후실손", "similarGroup": "실손·노후형" }
+    ]
+  },
+  {
+    "id": "savings",
+    "name": "저축성보험",
+    "categories": [
+      { "id": "savings-guaranteed", "name": "저축보험", "similarGroup": "저축·만기환급" },
+      { "id": "annuity", "name": "연금저축보험", "similarGroup": "연금·노후자금" }
+    ]
+  },
+  {
+    "id": "nonlife-long",
+    "name": "장기손해보험",
+    "categories": [
+      { "id": "driver", "name": "운전자보험", "similarGroup": "운전자·법률비용" },
+      { "id": "fire", "name": "화재·종합보험", "similarGroup": "재물·화재" }
+    ]
+  }
+  ],
+  "companies": [
+    "삼성생명", "한화생명", "교보생명", "신한라이프", "미래에셋생명",
+    "삼성화재", "현대해상", "DB손해보험", "KB손해보험", "메리츠화재"
+  ],
+  "products": [
+    {
+      "id": "klia-samsung-term-01",
+      "source": "klia",
+      "sector": "생명",
+      "company": "삼성생명",
+      "categoryGroup": "protection",
+      "category": "term",
+      "similarGroup": "사망보장·정기",
+      "name": "무배당 퍼스트 정기보험",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "20년", "payment": "월납", "smoker": "비흡연" },
+      "premium": { "monthly": 28500, "unit": "원" },
+      "coverages": [
+        { "item": "사망보장", "amount": "1억원", "period": "20년" },
+        { "item": "고도장해", "amount": "1억원", "period": "20년" }
+      ],
+      "notes": "생명보험협회 상품비교공시 표준조건(40세 남, 20년 만기)",
+      "disclosureUrl": "https://pub.insure.or.kr/"
+    },
+    {
+      "id": "klia-hanwha-term-01",
+      "source": "klia",
+      "sector": "생명",
+      "company": "한화생명",
+      "categoryGroup": "protection",
+      "category": "term",
+      "similarGroup": "사망보장·정기",
+      "name": "무배당 e정기보험",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "20년", "payment": "월납", "smoker": "비흡연" },
+      "premium": { "monthly": 27200, "unit": "원" },
+      "coverages": [
+        { "item": "사망보장", "amount": "1억원", "period": "20년" },
+        { "item": "고도장해", "amount": "1억원", "period": "20년" }
+      ],
+      "notes": "생명보험협회 상품비교공시 표준조건",
+      "disclosureUrl": "https://pub.insure.or.kr/"
+    },
+    {
+      "id": "klia-kyobo-term-01",
+      "source": "klia",
+      "sector": "생명",
+      "company": "교보생명",
+      "categoryGroup": "protection",
+      "category": "term",
+      "similarGroup": "사망보장·정기",
+      "name": "무배당 교보정기보험",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "20년", "payment": "월납", "smoker": "비흡연" },
+      "premium": { "monthly": 29800, "unit": "원" },
+      "coverages": [
+        { "item": "사망보장", "amount": "1억원", "period": "20년" },
+        { "item": "고도장해", "amount": "1억원", "period": "20년" }
+      ],
+      "notes": "생명보험협회 상품비교공시 표준조건",
+      "disclosureUrl": "https://pub.insure.or.kr/"
+    },
+    {
+      "id": "klia-shinhan-whole-01",
+      "source": "klia",
+      "sector": "생명",
+      "company": "신한라이프",
+      "categoryGroup": "protection",
+      "category": "whole",
+      "similarGroup": "사망보장·종신",
+      "name": "무배당 신한종신보험",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "종신", "payment": "20년납", "smoker": "비흡연" },
+      "premium": { "monthly": 185000, "unit": "원" },
+      "coverages": [
+        { "item": "사망보장", "amount": "1억원", "period": "종신" },
+        { "item": "고도장해", "amount": "5천만원", "period": "종신" }
+      ],
+      "notes": "생명보험협회 상품비교공시 표준조건",
+      "disclosureUrl": "https://pub.insure.or.kr/"
+    },
+    {
+      "id": "klia-mirae-ci-01",
+      "source": "klia",
+      "sector": "생명",
+      "company": "미래에셋생명",
+      "categoryGroup": "protection",
+      "category": "ci",
+      "similarGroup": "3대질병·CI",
+      "name": "무배당 CI보험 Plus",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "90세만기", "payment": "20년납", "smoker": "비흡연" },
+      "premium": { "monthly": 89500, "unit": "원" },
+      "coverages": [
+        { "item": "뇌혈관질환진단", "amount": "3천만원", "period": "90세" },
+        { "item": "허혈성심장질환진단", "amount": "3천만원", "period": "90세" },
+        { "item": "암진단", "amount": "3천만원", "period": "90세" }
+      ],
+      "notes": "생명보험협회 상품비교공시 표준조건",
+      "disclosureUrl": "https://pub.insure.or.kr/"
+    },
+    {
+      "id": "klia-samsung-cancer-01",
+      "source": "klia",
+      "sector": "생명",
+      "company": "삼성생명",
+      "categoryGroup": "protection",
+      "category": "cancer",
+      "similarGroup": "암진단·치료",
+      "name": "무배당 암보험 건강플러스",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "90세만기", "payment": "20년납", "smoker": "비흡연" },
+      "premium": { "monthly": 65200, "unit": "원" },
+      "coverages": [
+        { "item": "일반암진단", "amount": "3천만원", "period": "1회" },
+        { "item": "암수술", "amount": "500만원", "period": "1회한도" },
+        { "item": "암입원일당", "amount": "2만원", "period": "180일한도" }
+      ],
+      "notes": "생명보험협회 상품비교공시 표준조건",
+      "disclosureUrl": "https://pub.insure.or.kr/"
+    },
+    {
+      "id": "klia-hanwha-cancer-01",
+      "source": "klia",
+      "sector": "생명",
+      "company": "한화생명",
+      "categoryGroup": "protection",
+      "category": "cancer",
+      "similarGroup": "암진단·치료",
+      "name": "무배당 한화암보험",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "90세만기", "payment": "20년납", "smoker": "비흡연" },
+      "premium": { "monthly": 61800, "unit": "원" },
+      "coverages": [
+        { "item": "일반암진단", "amount": "3천만원", "period": "1회" },
+        { "item": "암수술", "amount": "500만원", "period": "1회한도" },
+        { "item": "암입원일당", "amount": "2만원", "period": "180일한도" }
+      ],
+      "notes": "생명보험협회 상품비교공시 표준조건",
+      "disclosureUrl": "https://pub.insure.or.kr/"
+    },
+    {
+      "id": "klia-samsung-medical-01",
+      "source": "klia",
+      "sector": "생명",
+      "company": "삼성생명",
+      "categoryGroup": "medical",
+      "category": "medical-standard",
+      "similarGroup": "실손·표준형",
+      "name": "무배당 실손의료보험(갱신형)",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "1년갱신", "payment": "월납", "deductible": "급여 20%" },
+      "premium": { "monthly": 42100, "unit": "원" },
+      "coverages": [
+        { "item": "급여 입원", "amount": "한도 5천만원", "period": "1년" },
+        { "item": "급여 통원", "amount": "한도 30만원", "period": "1년" },
+        { "item": "비급여(특약1)", "amount": "한도 3천만원", "period": "1년" }
+      ],
+      "notes": "생명보험협회 실손의료보험 비교공시 표준조건",
+      "disclosureUrl": "https://pub.insure.or.kr/"
+    },
+    {
+      "id": "knia-samsung-medical-01",
+      "source": "knia",
+      "sector": "손해",
+      "company": "삼성화재",
+      "categoryGroup": "medical",
+      "category": "medical-standard",
+      "similarGroup": "실손·표준형",
+      "name": "무배당 실손의료비보장보험",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "1년갱신", "payment": "월납", "deductible": "급여 20%" },
+      "premium": { "monthly": 40800, "unit": "원" },
+      "coverages": [
+        { "item": "급여 입원", "amount": "한도 5천만원", "period": "1년" },
+        { "item": "급여 통원", "amount": "한도 30만원", "period": "1년" },
+        { "item": "비급여(특약1)", "amount": "한도 3천만원", "period": "1년" }
+      ],
+      "notes": "손해보험협회 실손의료보험 비교공시 표준조건",
+      "disclosureUrl": "https://kpub.knia.or.kr/"
+    },
+    {
+      "id": "knia-hyundai-medical-01",
+      "source": "knia",
+      "sector": "손해",
+      "company": "현대해상",
+      "categoryGroup": "medical",
+      "category": "medical-standard",
+      "similarGroup": "실손·표준형",
+      "name": "무배당 실손의료보험",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "1년갱신", "payment": "월납", "deductible": "급여 20%" },
+      "premium": { "monthly": 39500, "unit": "원" },
+      "coverages": [
+        { "item": "급여 입원", "amount": "한도 5천만원", "period": "1년" },
+        { "item": "급여 통원", "amount": "한도 30만원", "period": "1년" },
+        { "item": "비급여(특약1)", "amount": "한도 3천만원", "period": "1년" }
+      ],
+      "notes": "손해보험협회 실손의료보험 비교공시 표준조건",
+      "disclosureUrl": "https://kpub.knia.or.kr/"
+    },
+    {
+      "id": "knia-db-driver-01",
+      "source": "knia",
+      "sector": "손해",
+      "company": "DB손해보험",
+      "categoryGroup": "nonlife-long",
+      "category": "driver",
+      "similarGroup": "운전자·법률비용",
+      "name": "무배당 운전자보험",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "1년", "payment": "일시납" },
+      "premium": { "monthly": null, "annual": 89000, "unit": "원" },
+      "coverages": [
+        { "item": "형사합의금", "amount": "3천만원", "period": "1년" },
+        { "item": "변호사선임비용", "amount": "500만원", "period": "1년" },
+        { "item": "벌금", "amount": "2천만원", "period": "1년" }
+      ],
+      "notes": "손해보험협회 장기상해보험 비교공시",
+      "disclosureUrl": "https://kpub.knia.or.kr/"
+    },
+    {
+      "id": "knia-kb-driver-01",
+      "source": "knia",
+      "sector": "손해",
+      "company": "KB손해보험",
+      "categoryGroup": "nonlife-long",
+      "category": "driver",
+      "similarGroup": "운전자·법률비용",
+      "name": "무배당 KB운전자보험",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "1년", "payment": "일시납" },
+      "premium": { "monthly": null, "annual": 85000, "unit": "원" },
+      "coverages": [
+        { "item": "형사합의금", "amount": "3천만원", "period": "1년" },
+        { "item": "변호사선임비용", "amount": "500만원", "period": "1년" },
+        { "item": "벌금", "amount": "2천만원", "period": "1년" }
+      ],
+      "notes": "손해보험협회 장기상해보험 비교공시",
+      "disclosureUrl": "https://kpub.knia.or.kr/"
+    },
+    {
+      "id": "knia-meritz-savings-01",
+      "source": "knia",
+      "sector": "손해",
+      "company": "메리츠화재",
+      "categoryGroup": "savings",
+      "category": "savings-guaranteed",
+      "similarGroup": "저축·만기환급",
+      "name": "무배당 장기저축성보험",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "10년", "payment": "월납" },
+      "premium": { "monthly": 300000, "unit": "원" },
+      "coverages": [
+        { "item": "만기환급금(10년)", "amount": "약 3,420만원", "period": "공시이율 기준" },
+        { "item": "사망보장", "amount": "1천만원", "period": "10년" }
+      ],
+      "notes": "손해보험협회 장기저축성보험 비교공시",
+      "disclosureUrl": "https://kpub.knia.or.kr/"
+    },
+    {
+      "id": "gaa-samsung-term-01",
+      "source": "gaa",
+      "sector": "생명",
+      "company": "삼성생명",
+      "categoryGroup": "protection",
+      "category": "term",
+      "similarGroup": "사망보장·정기",
+      "name": "무배당 GA정기보험(대표)",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "20년", "payment": "월납", "smoker": "비흡연" },
+      "premium": { "monthly": 28100, "unit": "원" },
+      "coverages": [
+        { "item": "사망보장", "amount": "1억원", "period": "20년" },
+        { "item": "고도장해", "amount": "1억원", "period": "20년" }
+      ],
+      "notes": "보험대리점협회 비교설명 대표판매상품",
+      "disclosureUrl": "https://www.gaia.or.kr/"
+    },
+    {
+      "id": "gaa-hanwha-ci-01",
+      "source": "gaa",
+      "sector": "생명",
+      "company": "한화생명",
+      "categoryGroup": "protection",
+      "category": "ci",
+      "similarGroup": "3대질병·CI",
+      "name": "무배당 GA CI보험(대표)",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "90세만기", "payment": "20년납", "smoker": "비흡연" },
+      "premium": { "monthly": 87200, "unit": "원" },
+      "coverages": [
+        { "item": "뇌혈관질환진단", "amount": "3천만원", "period": "90세" },
+        { "item": "허혈성심장질환진단", "amount": "3천만원", "period": "90세" },
+        { "item": "암진단", "amount": "3천만원", "period": "90세" }
+      ],
+      "notes": "보험대리점협회 비교설명 대표판매상품",
+      "disclosureUrl": "https://www.gaia.or.kr/"
+    },
+    {
+      "id": "gaa-hyundai-medical-01",
+      "source": "gaa",
+      "sector": "손해",
+      "company": "현대해상",
+      "categoryGroup": "medical",
+      "category": "medical-standard",
+      "similarGroup": "실손·표준형",
+      "name": "무배당 GA 실손보험(대표)",
+      "isRepresentative": true,
+      "standardConditions": { "age": 40, "gender": "남", "term": "1년갱신", "payment": "월납", "deductible": "급여 20%" },
+      "premium": { "monthly": 39900, "unit": "원" },
+      "coverages": [
+        { "item": "급여 입원", "amount": "한도 5천만원", "period": "1년" },
+        { "item": "급여 통원", "amount": "한도 30만원", "period": "1년" },
+        { "item": "비급여(특약1)", "amount": "한도 3천만원", "period": "1년" }
+      ],
+      "notes": "보험대리점협회 비교설명 대표판매상품",
+      "disclosureUrl": "https://www.gaia.or.kr/"
+    }
+  ]
+}

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>보험상품 비교공시 · 유사상품 보장·보험료 비교</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface2: #eef3f9;
+      --text: #1a2b3c;
+      --muted: #5c6f82;
+      --accent: #1e5a96;
+      --accent-light: #e8f1fa;
+      --accent-dim: #164a7a;
+      --life: #2e7d5a;
+      --nonlife: #c45c26;
+      --gaa: #6b4fa0;
+      --border: #d8e2ec;
+      --good: #1a8f5c;
+      --warn: #b8860b;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(26, 43, 60, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "IBM Plex Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 1.5rem 1.25rem 6rem; }
+
+    header {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dim) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 { font-size: clamp(1.35rem, 3.5vw, 1.75rem); font-weight: 700; margin-bottom: 0.4rem; }
+    header p { opacity: 0.9; font-size: 0.92rem; max-width: 60ch; }
+
+    .source-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .source-badge {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 320px) 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+    }
+
+    .panel h2 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--accent-light);
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+    }
+
+    select, input[type="search"] {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      margin-bottom: 0.85rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    select:focus, input:focus { outline: 2px solid var(--accent-light); border-color: var(--accent); }
+
+    .filter-actions { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: opacity 0.15s, transform 0.12s;
+    }
+
+    button:hover { opacity: 0.92; }
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      flex: 1;
+      padding: 0.7rem;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      padding: 0.7rem 1rem;
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .results-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .results-head h2 { font-size: 1rem; color: var(--text); border: none; padding: 0; margin: 0; }
+    .count { font-size: 0.85rem; color: var(--muted); }
+
+    .similar-group-banner {
+      background: var(--accent-light);
+      border: 1px solid #c5daf0;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      color: var(--accent-dim);
+    }
+
+    .product-list { display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .product-card {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.85rem;
+      align-items: start;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .product-card:hover { border-color: #b8cfe8; }
+    .product-card.selected {
+      border-color: var(--accent);
+      background: #fafcff;
+      box-shadow: 0 0 0 2px var(--accent-light);
+    }
+
+    .product-card input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.2rem;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .product-main h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      line-height: 1.35;
+    }
+
+    .product-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    .tag-life { background: #e3f2ec; color: var(--life); }
+    .tag-nonlife { background: #fdf0e8; color: var(--nonlife); }
+    .tag-klia { background: #e8f1fa; color: var(--accent); }
+    .tag-knia { background: #fdf0e8; color: var(--nonlife); }
+    .tag-gaa { background: #f0eaf8; color: var(--gaa); }
+    .tag-rep { background: #fff8e6; color: var(--warn); border: 1px solid #f0dfa0; }
+
+    .coverage-preview {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+    }
+
+    .coverage-preview span::before { content: "· "; color: var(--border); }
+
+    .premium-box {
+      text-align: right;
+      min-width: 90px;
+    }
+
+    .premium-box .amount {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .premium-box .unit { font-size: 0.75rem; color: var(--muted); }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--muted);
+    }
+
+    .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.5rem; opacity: 0.5; }
+
+    /* Compare bar */
+    .compare-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+      padding: 0.85rem 1.25rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      z-index: 100;
+    }
+
+    .compare-bar.visible { display: flex; }
+
+    .compare-bar .selected-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      flex: 1;
+      max-width: 800px;
+    }
+
+    .compare-chip {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.6rem;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .compare-chip button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .btn-compare {
+      padding: 0.75rem 1.5rem;
+      background: var(--good);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .btn-compare:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    /* Compare view */
+    .compare-section {
+      display: none;
+      margin-top: 1.5rem;
+    }
+
+    .compare-section.active { display: block; }
+
+    .compare-section .panel { overflow-x: auto; }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 600px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .compare-table th {
+      background: var(--surface2);
+      font-weight: 600;
+      color: var(--text);
+      width: 140px;
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+
+    .compare-table thead th {
+      background: var(--accent);
+      color: #fff;
+      position: static;
+      text-align: center;
+      min-width: 160px;
+    }
+
+    .compare-table .premium-cell {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .compare-table .lowest {
+      background: #e8f8ef;
+      color: var(--good);
+    }
+
+    .compare-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .disclaimer {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #fff9e6;
+      border: 1px solid #f0dfa0;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: #6b5a20;
+      line-height: 1.6;
+    }
+
+    .disclaimer strong { display: block; margin-bottom: 0.35rem; }
+
+    .loading {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .product-card { grid-template-columns: auto 1fr; }
+      .premium-box { grid-column: 2; text-align: left; margin-top: -0.25rem; }
+      .compare-bar { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>보험상품 비교공시</h1>
+      <p>생명보험협회·손해보험협회·보험대리점협회 상품비교공시를 기준으로 회사별 대표판매상품을 유사상품군별로 조회하고, 2개 이상 선택하여 보장내용·보험료를 비교합니다.</p>
+      <div class="source-badges" id="sourceBadges"></div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel" id="filterPanel">
+        <h2>조회 조건</h2>
+        <label for="filterSource">공시 출처</label>
+        <select id="filterSource">
+          <option value="">전체</option>
+        </select>
+
+        <label for="filterGroup">상품 대분류</label>
+        <select id="filterGroup">
+          <option value="">전체</option>
+        </select>
+
+        <label for="filterCategory">유사상품 구분</label>
+        <select id="filterCategory">
+          <option value="">전체</option>
+        </select>
+
+        <label for="filterCompany">보험회사</label>
+        <select id="filterCompany">
+          <option value="">전체</option>
+        </select>
+
+        <label for="filterSearch">상품명 검색</label>
+        <input type="search" id="filterSearch" placeholder="상품명 입력..." />
+
+        <div class="filter-actions">
+          <button type="button" class="btn-primary" id="btnSearch">조회</button>
+          <button type="button" class="btn-ghost" id="btnReset">초기화</button>
+        </div>
+      </aside>
+
+      <main>
+        <section class="panel" id="resultsPanel">
+          <div class="results-head">
+            <h2>대표판매상품 목록</h2>
+            <span class="count" id="resultCount">조회 중...</span>
+          </div>
+          <div id="similarGroupBanner" class="similar-group-banner" style="display:none;"></div>
+          <div id="productList" class="product-list">
+            <div class="loading">데이터를 불러오는 중...</div>
+          </div>
+        </section>
+
+        <section class="compare-section panel" id="compareSection">
+          <div class="compare-actions">
+            <button type="button" class="btn-ghost" id="btnBackToList">← 목록으로</button>
+            <button type="button" class="btn-ghost" id="btnPrint">인쇄</button>
+          </div>
+          <h2>상품 비교 결과</h2>
+          <div id="compareContent"></div>
+        </section>
+
+        <div class="disclaimer">
+          <strong>※ 이용 안내</strong>
+          본 비교자료는 각 협회 상품비교공시의 표준·기본예시 조건을 기준으로 하며, 실제 가입조건에 따라 보험료·보장내용이 달라질 수 있습니다.
+          보험 가입 전 해당 보험회사 및 설계사와 충분히 상의하시기 바랍니다.
+          손해보험협회 외 자체 비교·공시 시에는 손해보험상품공시위원회 기준을 준수해야 합니다.
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="compare-bar" id="compareBar">
+    <div class="selected-list" id="selectedList"></div>
+    <button type="button" class="btn-compare" id="btnCompare" disabled>비교하기 (2개 이상)</button>
+  </div>
+
+  <script>
+    const SOURCE_LABELS = {
+      klia: "생명보험협회",
+      knia: "손해보험협회",
+      gaa: "보험대리점협회"
+    };
+
+    const SOURCE_TAG_CLASS = {
+      klia: "tag-klia",
+      knia: "tag-knia",
+      gaa: "tag-gaa"
+    };
+
+    let catalog = null;
+    const selected = new Map();
+
+    async function loadCatalog() {
+      const res = await fetch("data/products.json");
+      if (!res.ok) throw new Error("상품 데이터를 불러올 수 없습니다.");
+      catalog = await res.json();
+    }
+
+    function initFilters() {
+      const sourceSel = document.getElementById("filterSource");
+      catalog.meta.sources.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = s.name;
+        sourceSel.appendChild(opt);
+      });
+
+      const groupSel = document.getElementById("filterGroup");
+      catalog.categoryGroups.forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g.id;
+        opt.textContent = g.name;
+        groupSel.appendChild(opt);
+      });
+
+      const companySel = document.getElementById("filterCompany");
+      catalog.companies.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        companySel.appendChild(opt);
+      });
+
+      document.getElementById("sourceBadges").innerHTML = catalog.meta.sources
+        .map(s => `<span class="source-badge">${s.name}</span>`)
+        .join("");
+
+      groupSel.addEventListener("change", updateCategoryOptions);
+    }
+
+    function updateCategoryOptions() {
+      const groupId = document.getElementById("filterGroup").value;
+      const catSel = document.getElementById("filterCategory");
+      catSel.innerHTML = '<option value="">전체</option>';
+
+      const groups = groupId
+        ? catalog.categoryGroups.filter(g => g.id === groupId)
+        : catalog.categoryGroups;
+
+      groups.forEach(g => {
+        g.categories.forEach(c => {
+          const opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = `${c.name} (${c.similarGroup})`;
+          catSel.appendChild(opt);
+        });
+      });
+    }
+
+    function getFilteredProducts() {
+      const source = document.getElementById("filterSource").value;
+      const group = document.getElementById("filterGroup").value;
+      const category = document.getElementById("filterCategory").value;
+      const company = document.getElementById("filterCompany").value;
+      const search = document.getElementById("filterSearch").value.trim().toLowerCase();
+
+      return catalog.products.filter(p => {
+        if (source && p.source !== source) return false;
+        if (group && p.categoryGroup !== group) return false;
+        if (category && p.category !== category) return false;
+        if (company && p.company !== company) return false;
+        if (search && !p.name.toLowerCase().includes(search) && !p.company.includes(search)) return false;
+        return true;
+      });
+    }
+
+    function formatPremium(p) {
+      if (p.premium.monthly != null) {
+        return { text: p.premium.monthly.toLocaleString(), suffix: "원/월" };
+      }
+      if (p.premium.annual != null) {
+        return { text: p.premium.annual.toLocaleString(), suffix: "원/년" };
+      }
+      return { text: "-", suffix: "" };
+    }
+
+    function getGroupName(groupId) {
+      return catalog.categoryGroups.find(g => g.id === groupId)?.name || groupId;
+    }
+
+    function getCategoryName(catId) {
+      for (const g of catalog.categoryGroups) {
+        const c = g.categories.find(x => x.id === catId);
+        if (c) return c.name;
+      }
+      return catId;
+    }
+
+    function renderProducts() {
+      const products = getFilteredProducts();
+      const list = document.getElementById("productList");
+      const count = document.getElementById("resultCount");
+      const banner = document.getElementById("similarGroupBanner");
+
+      count.textContent = `${products.length}건`;
+
+      const category = document.getElementById("filterCategory").value;
+      if (category && products.length > 0) {
+        const similar = products[0].similarGroup;
+        banner.style.display = "block";
+        banner.textContent = `유사상품군: ${similar} — 동일 조건(표준공시) 기준으로 보장·보험료를 비교할 수 있습니다.`;
+      } else {
+        banner.style.display = "none";
+      }
+
+      if (products.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">📋</div>
+            <p>조건에 맞는 상품이 없습니다.<br>필터를 변경해 보세요.</p>
+          </div>`;
+        return;
+      }
+
+      list.innerHTML = products.map(p => {
+        const prem = formatPremium(p);
+        const isSelected = selected.has(p.id);
+        const sectorClass = p.sector === "생명" ? "tag-life" : "tag-nonlife";
+        const coverPreview = p.coverages.slice(0, 3).map(c =>
+          `<span>${c.item} ${c.amount}</span>`
+        ).join("");
+
+        return `
+          <article class="product-card ${isSelected ? "selected" : ""}" data-id="${p.id}">
+            <input type="checkbox" ${isSelected ? "checked" : ""} aria-label="${p.name} 선택" />
+            <div class="product-main">
+              <div class="product-meta">
+                <span class="tag ${sectorClass}">${p.sector}</span>
+                <span class="tag ${SOURCE_TAG_CLASS[p.source]}">${SOURCE_LABELS[p.source]}</span>
+                ${p.isRepresentative ? '<span class="tag tag-rep">대표판매</span>' : ""}
+                <span class="tag">${getCategoryName(p.category)}</span>
+              </div>
+              <h3>${p.company} · ${p.name}</h3>
+              <div class="coverage-preview">${coverPreview}</div>
+            </div>
+            <div class="premium-box">
+              <div class="amount">${prem.text}</div>
+              <div class="unit">${prem.suffix}</div>
+            </div>
+          </article>`;
+      }).join("");
+
+      list.querySelectorAll(".product-card").forEach(card => {
+        const id = card.dataset.id;
+        const toggle = () => toggleSelect(id);
+        card.querySelector('input[type="checkbox"]').addEventListener("change", toggle);
+        card.addEventListener("click", e => {
+          if (e.target.type === "checkbox") return;
+          const cb = card.querySelector('input[type="checkbox"]');
+          cb.checked = !cb.checked;
+          toggle();
+        });
+      });
+    }
+
+    function toggleSelect(id) {
+      const product = catalog.products.find(p => p.id === id);
+      if (!product) return;
+
+      if (selected.has(id)) {
+        selected.delete(id);
+      } else {
+        if (selected.size >= 5) {
+          alert("최대 5개까지 비교할 수 있습니다.");
+          renderProducts();
+          return;
+        }
+        selected.set(id, product);
+      }
+      updateCompareBar();
+      renderProducts();
+    }
+
+    function removeSelect(id) {
+      selected.delete(id);
+      updateCompareBar();
+      renderProducts();
+    }
+
+    function updateCompareBar() {
+      const bar = document.getElementById("compareBar");
+      const list = document.getElementById("selectedList");
+      const btn = document.getElementById("btnCompare");
+
+      if (selected.size === 0) {
+        bar.classList.remove("visible");
+        return;
+      }
+
+      bar.classList.add("visible");
+      list.innerHTML = [...selected.values()].map(p =>
+        `<span class="compare-chip">${p.company} ${p.name.slice(0, 12)}${p.name.length > 12 ? "…" : ""}
+          <button type="button" data-id="${p.id}" aria-label="제거">×</button></span>`
+      ).join("");
+
+      list.querySelectorAll("button").forEach(b => {
+        b.addEventListener("click", e => {
+          e.stopPropagation();
+          removeSelect(b.dataset.id);
+        });
+      });
+
+      btn.disabled = selected.size < 2;
+      btn.textContent = selected.size < 2
+        ? `비교하기 (${selected.size}/2개 이상)`
+        : `비교하기 (${selected.size}개)`;
+    }
+
+    function getPremiumValue(p) {
+      return p.premium.monthly ?? p.premium.annual ?? Infinity;
+    }
+
+    function renderCompare() {
+      const products = [...selected.values()];
+      const content = document.getElementById("compareContent");
+
+      const allCoverageItems = [...new Set(products.flatMap(p => p.coverages.map(c => c.item)))];
+
+      const premiums = products.map(getPremiumValue);
+      const minPremium = Math.min(...premiums.filter(v => v !== Infinity));
+
+      const condKeys = [...new Set(products.flatMap(p => Object.keys(p.standardConditions)))];
+
+      let html = '<table class="compare-table"><thead><tr><th>구분</th>';
+      products.forEach(p => {
+        html += `<th>${p.company}<br><small>${p.name}</small></th>`;
+      });
+      html += "</tr></thead><tbody>";
+
+      html += "<tr><th>공시 출처</th>";
+      products.forEach(p => { html += `<td>${SOURCE_LABELS[p.source]}</td>`; });
+      html += "</tr>";
+
+      html += "<tr><th>유사상품군</th>";
+      products.forEach(p => { html += `<td>${p.similarGroup}</td>`; });
+      html += "</tr>";
+
+      html += "<tr><th>상품구분</th>";
+      products.forEach(p => { html += `<td>${getGroupName(p.categoryGroup)} / ${getCategoryName(p.category)}</td>`; });
+      html += "</tr>";
+
+      condKeys.forEach(key => {
+        const labels = { age: "나이", gender: "성별", term: "보험기간", payment: "납입", smoker: "흡연", deductible: "자기부담금" };
+        html += `<tr><th>표준조건 (${labels[key] || key})</th>`;
+        products.forEach(p => {
+          html += `<td>${p.standardConditions[key] ?? "-"}</td>`;
+        });
+        html += "</tr>";
+      });
+
+      html += "<tr><th>보험료</th>";
+      products.forEach(p => {
+        const prem = formatPremium(p);
+        const val = getPremiumValue(p);
+        const isLow = val === minPremium && products.length > 1;
+        html += `<td class="premium-cell ${isLow ? "lowest" : ""}">${prem.text} ${prem.suffix}${isLow ? "<br><small>최저</small>" : ""}</td>`;
+      });
+      html += "</tr>";
+
+      allCoverageItems.forEach(item => {
+        html += `<tr><th>${item}</th>`;
+        products.forEach(p => {
+          const cov = p.coverages.find(c => c.item === item);
+          html += `<td>${cov ? `${cov.amount}${cov.period ? `<br><small>${cov.period}</small>` : ""}` : "-"}</td>`;
+        });
+        html += "</tr>";
+      });
+
+      html += "<tr><th>비고</th>";
+      products.forEach(p => { html += `<td style="font-size:0.8rem;color:var(--muted)">${p.notes}</td>`; });
+      html += "</tr>";
+
+      html += "</tbody></table>";
+      content.innerHTML = html;
+
+      document.getElementById("resultsPanel").style.display = "none";
+      document.getElementById("filterPanel").style.display = "none";
+      document.getElementById("compareSection").classList.add("active");
+      document.getElementById("compareBar").classList.remove("visible");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToList() {
+      document.getElementById("resultsPanel").style.display = "";
+      document.getElementById("filterPanel").style.display = "";
+      document.getElementById("compareSection").classList.remove("active");
+      updateCompareBar();
+    }
+
+    function resetFilters() {
+      document.getElementById("filterSource").value = "";
+      document.getElementById("filterGroup").value = "";
+      updateCategoryOptions();
+      document.getElementById("filterCategory").value = "";
+      document.getElementById("filterCompany").value = "";
+      document.getElementById("filterSearch").value = "";
+      renderProducts();
+    }
+
+    document.getElementById("btnSearch").addEventListener("click", renderProducts);
+    document.getElementById("btnReset").addEventListener("click", resetFilters);
+    document.getElementById("filterSearch").addEventListener("keydown", e => {
+      if (e.key === "Enter") renderProducts();
+    });
+    document.getElementById("btnCompare").addEventListener("click", () => {
+      if (selected.size >= 2) renderCompare();
+    });
+    document.getElementById("btnBackToList").addEventListener("click", backToList);
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+    (async function init() {
+      try {
+        await loadCatalog();
+        initFilters();
+        renderProducts();
+      } catch (err) {
+        document.getElementById("productList").innerHTML = `
+          <div class="empty-state">
+            <p>데이터 로드 실패: ${err.message}<br>
+            <small>로컬 서버에서 실행하세요: <code>npx serve insurance-compare</code></small></p>
+          </div>`;
+      }
+    })();
+  </script>
+</body>
+</html>
